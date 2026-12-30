@@ -25,6 +25,9 @@ function autoJailbreak() {
         return;
     }
 
+    // auto jailbreak timer UI update
+    document.getElementById('autoJbTimerText').innerText = getAutoJbTimer();
+
     // Auto jailbreak retry logic
     var autoJbRetryChecked = storage.getBoolean('autoJbRetry', true);
     var autoJbRetrySessionChecked = storage.session.getBoolean('autoJbRetry', false);
@@ -42,16 +45,26 @@ function autoJailbreak() {
     // If auto jb retry is checked and previous jailbreak attempt was unsuccessful, retry jailbreak with a timer
     if (autoJbRetryChecked && autoJbRetrySessionChecked) {
         autoJailbreakTimer(false);
-    } else if (autoJbChecked && autoJbSessionChecked) {
-        // If auto jb is enabled (or choices were saved on this device), execute jailbreak after 5s countdown
+        return;
+    }
+
+    // If auto jb is checked (or choices were saved on this device), execute jailbreak with a timer
+    if (autoJbChecked && autoJbSessionChecked) {
         autoJailbreakTimer(true);
     }
 }
 
-// Storage retry value true or saved device choices: start 5s countdown
+// Storage retry value true or saved device choices: start countdown
 function autoJailbreakTimer(permanentJb) {
     if (autoJbInterval) clearInterval(autoJbInterval);
-    var timer = 5;
+    var timer = getAutoJbTimer();
+    // skip timer if timer is set to 0
+    if (timer <= 0 && storage.session.getBoolean('autoJbRetry', true)) {
+        toggleVisibility('autoJbTempStop');
+        jailbreak();
+        return;
+    }
+
     if (ui.stopAutoJbBtn) toggleVisibility(ui.stopAutoJbBtn.id, true);
     // check if language values are available, if not, use default values
     var langObj = window.lang || {};
@@ -91,4 +104,23 @@ function getReloadAfterJb() {
     var input = document.getElementById('reloadAfterJbInput');
     if (input) input.checked = checked;
     return checked;
+}
+
+function getAutoJbTimer() {
+    return storage.getNumber('autoJbTimer', defaultAutoJbTimer);
+}
+
+function changeAutoJbTimer(operator) {
+    var autoJbTimer = getAutoJbTimer();
+    if (operator == '+') autoJbTimer++;
+
+    else if (operator == '-' && !(autoJbTimer < 0)) {
+        if (autoJbTimer <= 0) return;
+        autoJbTimer--;
+    }
+    else autoJbTimer = defaultAutoJbTimer;
+
+    storage.set('autoJbTimer', autoJbTimer);
+
+    document.getElementById('autoJbTimerText').textContent = autoJbTimer;
 }

@@ -23,15 +23,15 @@
 ### Temel Exploit ve Calistirma
 - **Otomatik Algilama:** Konsol turunu ve firmware surumunu otomatik olarak algilar.
 - **WebKit Exploitleri:** Konsolun web tarayicisi uzerinden **PSFree**, **Bad Hoist**, **CSSFontFace** veya **slopkit** kullanarak giris saglar.
-- **Kernel Exploitleri:** **Lapse**, **Netctrl**, **Relapse** veya **Sleirsgoevy 6.7x** kullanarak yetkileri kernel seviyesine yukseltir.
+- **Kernel Exploitleri:** **Lapse**, **Netctrl**, **Relapse**, **Afterglow**, **Blackpool** veya **Sleirsgoevy 6.7x** kullanarak yetkileri kernel seviyesine yukseltir.
 - **Payload Yukleyici (Payload Loader):** Basarili kernel exploit sonrasinda payloadlari yukler veya `9020` portu uzerinden gelen payloadlari dinler.
 - **Yalin (Barebone) Jailbreak Deneyimi secenegi:** Exploiti minimum DOM yukuyle calistirir ve tamamlandiginda otomatik olarak ana sayfaya geri yonlendirir.
-- **Secim Hatirlama ve Otomatik Devam:** Ayni cihazda daha once yapilan secimleri hatirlar, acilista 5'ten geriye sayarak sure sonunda otomatik olarak devam eder.
+- **Secim Hatirlama ve Otomatik Devam:** Ayni cihazda daha once yapilan secimleri hatirlar, acilista geri sayim yaparak sure sonunda otomatik olarak devam eder.
 - **Firmware Tabanli Onbellekleme:** Her seyi cevrimdisi onbellege almak yerine *yalnizca* mevcut firmware surumunuzun ihtiyac duydugu dosyalari onbellege alir.
 
 ### Arayuz ve Ozellestirme
 - **Temalar ve Duzenler:** Bagimsiz tema secenekleriyle ozellestirilebilir yerlesim modlari.
-- **HEN Secici:** Entegre GoldHEN surum secimi ile **HEN** ve **GoldHEN** arasinda gecis yapma imkani.
+- **HEN Secici:** Entegre GoldHEN surum secimi ile **PS4HEN**, **nexHEN** ve **GoldHEN** arasinda gecis yapma imkani.
 - **Aciklayici Payload Secimi:** Net aciklamalar ve desteklenmeyen payload yuklemelerine karsi koruma.
 - **Coklu Dil Destegi:** Dinamik dil degistirici (varsayilan Turkce, Turkce karaktersiz arayuz).
 
@@ -50,14 +50,18 @@ Bu tablo, bu deponun *mevcut surumunun* islevsel ve test edilmis bir exploit zin
 | :--- | :---: | :--- |
 | **Have A Bad Time & <br> Stack Unitialized Read** | Bpf Double Free | 4.50 - 5.07 |
 | **Bad Hoist** | sleirsgoevy's kexploit | 6.70 - 6.72 |
+| **CSSFontFace** | Afterglow | 6.00 - 6.72 |
 | **PSFree** | Lapse | 7.00 - 9.60 |
 | **CSSFontFace** | Lapse | 7.00 - 11.02 |
 | **CSSFontFace** | Netctrl | 9.00 - 11.02 |
 | **Wobkot (Slopkit)** | Lapse | 9.00 - 12.02 |
+| **Wobkot (Slopkit)** | Afterglow | 9.00 - 14.02 |
 | **Slopkit** | Lapse | 10.00 - 12.02 |
 | **Slopkit** | Netctrl | 12.50 - 13.00 |
 | **Slopkit** | Relapse | 12.50 - 13.52 |
 | **Slopkit** | Afterglow | 14.00 - 14.02 |
+| **Slopkit** | Blackpool | 14.04 |
+| **-** | - | 14.05 |
 | **Payload Yukleyici (Loader)** | - | 5.05 - en son |
 
 ---

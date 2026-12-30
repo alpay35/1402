@@ -141,7 +141,7 @@ ui.stopAutoJbBtn.addEventListener('click', function () {
     }
     var currentTheme = storage.getString('theme', 'index');
     if (currentTheme === 'compact') {
-        ui.clickToStartText.textContent = projectName;
+        ui.clickToStartText.textContent = getChainLabel(user.exploitChain);
     } else {
         ui.clickToStartText.textContent = (window.lang && window.lang.clickToStart) || 'Baslamak icin tiklayiniz';
     }
@@ -207,6 +207,11 @@ function loadExploitChain() {
 function exploitChain(value, isUserAction) {
     storage.set('exploitChain', value);
     user.exploitChain = parseFloat(value);
+    if (ui.exploitChainLabel) {
+        if (storage.getString('theme') == 'compact') {
+            ui.clickToStartText.textContent = getChainLabel(user.exploitChain);
+        } else ui.exploitChainLabel.textContent = getChainLabel(value);
+    }
     if (isUserAction) {
         rememberUserChoices();
     }
@@ -246,3 +251,12 @@ function shutdownServer() {
             window.location.reload();
         });
 }
+
+document.getElementById('autoJbTempStop').addEventListener('click', function (){
+    storage.session.set('autoJbRetry', false);
+    document.getElementById('autoJbTempStop').classList.toggle('bg-yellow-600');
+    document.getElementById('autoJbTempStop').style.backgroundColor = '#22C55E';
+    setTimeout(function (){
+        toggleVisibility('autoJbTempStop');
+    },1000);
+})

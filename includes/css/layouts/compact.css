@@ -175,8 +175,12 @@ html {
 }
 
 /* 10% opacity */
-.bg-yellow-600\/20 {
-    background-color: rgba(202, 138, 4, 0.2);
+.bg-yellow-600 {
+    background-color: rgba(202, 138, 4);
+}
+
+.bg-yellow-700 { 
+    background-color: rgb(161, 98, 7); 
 }
 
 /* 20% opacity */
@@ -936,14 +940,11 @@ html {
 }
 
 @media (max-width: 980px) {
-    #henSelection {
-        display: contents;
+    #henSelection:not(.hidden) {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
     }
-
-    #exploitRun{
-        width: 100% !important;
-    }
-    
 }
 
 /* --- Media Queries for Responsive Classes --- */
@@ -1202,10 +1203,14 @@ html, body {
 }
 
 /* Clean up Firmware Message styling */
-#PS4FW {
+#PS4FW, #exploitChainLabel {
     margin: 0 !important;
     font-size: 1.125rem !important; /* text-lg */
     font-weight: 600 !important;
+}
+
+#exploitChainLabel{
+    display: none;
 }
 
 /* Make the top HEN choice box blend completely transparently into the header row */
@@ -1255,11 +1260,62 @@ html, body {
     margin: 0;
 }
 
-#exploitRun{
-    width: 50%;
+#autoJbTimer {
+    display: flex;
+    align-items: stretch;
+    width: 20%;
+    margin: 0 20px 0 auto;
+    padding: 0;
+    cursor: default;
+    border: 1px solid #2563eb;
+    border-radius: 12px;
+    box-sizing: border-box;
+    overflow: hidden;
 }
 
-#exploitRun svg{
+html[dir="rtl"] #autoJbTimer {
+    margin: 0 auto 0 20px;
+}
+
+#autoJbTimer button {
+    flex: 1;
+    align-self: stretch;
+    min-width: 0;
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 0;
+}
+
+#autoJbTimerTextWrapper {
+    align-self: center;
+    margin: 0 8px;
+    white-space: nowrap;
+}
+
+#exploitRun {
     width: 100%;
-    text-align: center;
+    min-height: 42px;
+}
+
+#exploitActions:not(.hidden) {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+#exploitRun svg {
+    width: 25px;
+    flex: 0 0 auto;
+}
+
+#exploit-status-panel > * + * {
+    margin-top: 16px;
+}
+
+#henSelection > label {
+    margin: 8px;
+}
+
+#exploitActions > button + button {
+    margin-top: 8px;
 }

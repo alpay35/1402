@@ -72,6 +72,8 @@ window.lang = {
     "autoJbRetryText": "Jailbreak Otomatik Tekrar",
     "autoJbRetry": "{seconds} saniye icinde yeniden deneniyor...",
     "stopAutoJbBtn": "Otomatik Jailbreak'i Durdur",
+    "stopAutoJbBtn": "Otomatik Jailbreak'i Durdur",
+    "pauseAutoJbRetry": "Otomatik jailbreak tekrarlarini duraklat",
     "autoJbOption": "Otomatik Jailbreak",
     "autoJb": "Secimleriniz hatirlandi. {seconds} saniye icinde otomatik devam ediliyor...",
     "autoJbRetryConfirm": "Jailbreak simdi baslatilsin mi? Basarisiz olursa basarili olana kadar otomatik olarak tekrar denenecektir.",

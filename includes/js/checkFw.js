@@ -18,7 +18,7 @@ function CheckFW() {
 
         var fwNum = parseFloat(fwVersion);
         var supported = isFirmwareSupported(fwNum);
-        updateHenFlavorVisibility(fwVersion); // GoldHEN is now supported.
+        updateHenFlavorVisibility(fwVersion);
         if (supported) {
             ui.ps4FwStatus.style.color = 'green';
 
@@ -27,6 +27,8 @@ function CheckFW() {
             var major = dotIndex !== -1 ? fwVersion.substring(0, dotIndex) : fwVersion;
             if (user.ps4Fw >= 4.50 && user.ps4Fw <= 5.07) major = '450-507';
             if (user.ps4Fw == 14.00 || user.ps4Fw == 14.02) major = '140x';
+            if (user.ps4Fw == 14.04) major = '1404';
+            if (user.ps4Fw == 14.05) major = '1405';
             var el = document.getElementById('fw' + major);
             if (el) el.classList.add('fwSelected');
 
@@ -56,7 +58,7 @@ function CheckFW() {
                     return toRemove.indexOf(id) === -1;
                 });
                 elementsToHide.push(
-                    'initial-screen', 'henSelection',
+                    'initial-screen', 'henSelection', 'exploitActions',
                     'autoJbContainer', 'successRate', 'bareboneJBOption', 'chooseExploitChain'
                 );
 
@@ -80,6 +82,7 @@ function CheckFW() {
         else if (/Macintosh/.test(userAgent)) user.platform = 'MacOS';
         else if (/Windows/.test(userAgent)) user.platform = 'Windows';
         else if (/Linux/.test(userAgent)) user.platform = 'Linux';
+        else if (/PlayStation 5/.test(userAgent)) user.platform = 'PlayStation 5';
 
         // Restore previously selected firmware for external-device (phone/PC) usage
         if (user.ps4Fw && ui.ps4FwSelect) ui.ps4FwSelect.value = user.ps4Fw;
@@ -90,6 +93,10 @@ function CheckFW() {
             toggleVisibility(ui.ps4FwSelect.id, 1);
             toggleVisibility(ui.scanPayLoader.id, 1);
             toggleVisibility(ui.shutdownServerBtn.id, 1);
+            // those elements need to hide directly
+            document.getElementById('autoJbTimer').style.display = 'none';
+            document.getElementById('advancedPayloads').classList.toggle('mb-6');
+
             var customTab = document.getElementById('customPayloadsTab');
             if (customTab) toggleVisibility(customTab.id, 1);
             ui.ps4IpInput.value = user.ip;
@@ -99,7 +106,7 @@ function CheckFW() {
                 return toRemove2.indexOf(id) === -1;
             });
             elementsToHide.push(
-                'initial-screen', 'henSelection', 'autoJbContainer', 'successRate',
+                'initial-screen', 'henSelection', 'exploitActions', 'autoJbContainer', 'successRate',
                 'bareboneJBOption', 'chooseExploitChain', 'layouts', 'layout', 'theme', 'autoJbOption'
             );
 
@@ -173,15 +180,26 @@ function updateExploitChainVisibility(fwVersion) {
         if (typeof loadExploitChain === 'function') loadExploitChain();
     }
 
-    toggleVisibility('modularLapseExp',       isChainSupported(EXPLOIT_CHAINS.PSFREE_MODULAR, fwNum));
-    toggleVisibility('bundleLapseExp',        isChainSupported(EXPLOIT_CHAINS.PSFREE_BUNDLE, fwNum));
-    toggleVisibility('badHoistExp',           isChainSupported(EXPLOIT_CHAINS.BADHOIST, fwNum));
-    toggleVisibility('cssFontFaceNetCtrlExp', isChainSupported(EXPLOIT_CHAINS.CSSFONTFACE_NETCTRL, fwNum));
-    toggleVisibility('cssFontFaceLapseExp',   isChainSupported(EXPLOIT_CHAINS.CSSFONTFACE_LAPSE, fwNum));
-    toggleVisibility('slopKitLapseExp',       isChainSupported(EXPLOIT_CHAINS.SLOPKIT_LAPSE, fwNum));
-    toggleVisibility('slopKitNetCtrlExp',     isChainSupported(EXPLOIT_CHAINS.SLOPKIT_NETCTRL, fwNum));
-    toggleVisibility('relapseExp',            isChainSupported(EXPLOIT_CHAINS.RELAPSE, fwNum));
-    toggleVisibility('bpfDoubleFreeExp',      isChainSupported(EXPLOIT_CHAINS.BPF_DOUBLE_FREE, fwNum));
-    toggleVisibility('slopkitAfterglowExp',   isChainSupported(EXPLOIT_CHAINS.SLOPKIT_AFTERGLOW, fwNum));
-    toggleVisibility('wobkotLapseExp',        isChainSupported(EXPLOIT_CHAINS.WOBKOT_LAPSE, fwNum));
+    // display exploit chain
+    if (ui.exploitChainLabel){
+        ui.exploitChainLabel.textContent = getChainLabel(user.exploitChain);
+    }
+
+    // show all exploits in devMode
+    if (devMode) return;
+    toggleVisibility('modularLapseExp',                 isChainSupported(EXPLOIT_CHAINS.PSFREE_MODULAR, fwNum));
+    toggleVisibility('bundleLapseExp',                  isChainSupported(EXPLOIT_CHAINS.PSFREE_BUNDLE, fwNum));
+    toggleVisibility('badHoistExp',                     isChainSupported(EXPLOIT_CHAINS.BADHOIST, fwNum));
+    toggleVisibility('cssFontFaceNetCtrlExp',           isChainSupported(EXPLOIT_CHAINS.CSSFONTFACE_NETCTRL, fwNum));
+    toggleVisibility('cssFontFaceLapseExp',             isChainSupported(EXPLOIT_CHAINS.CSSFONTFACE_LAPSE, fwNum));
+    toggleVisibility('slopKitLapseExp',                 isChainSupported(EXPLOIT_CHAINS.SLOPKIT_LAPSE, fwNum));
+    toggleVisibility('slopKitNetCtrlExp',               isChainSupported(EXPLOIT_CHAINS.SLOPKIT_NETCTRL, fwNum));
+    toggleVisibility('relapseExp',                      isChainSupported(EXPLOIT_CHAINS.RELAPSE, fwNum));
+    toggleVisibility('bpfDoubleFreeExp',                isChainSupported(EXPLOIT_CHAINS.BPF_DOUBLE_FREE, fwNum));
+    toggleVisibility('slopkitAfterglowExp',             isChainSupported(EXPLOIT_CHAINS.SLOPKIT_AFTERGLOW, fwNum));
+    toggleVisibility('wobkotLapseExp',                  isChainSupported(EXPLOIT_CHAINS.WOBKOT_LAPSE, fwNum));
+    toggleVisibility('wobkotAfterglowExp',              isChainSupported(EXPLOIT_CHAINS.WOBKOT_AFTERGLOW, fwNum));
+    toggleVisibility('cssFontFaceAfterglow6xxExp',      isChainSupported(EXPLOIT_CHAINS.CSSFONTFACE_AFTERGLOW_6XX, fwNum));
+    toggleVisibility('slopkitBlackpoolExp',             isChainSupported(EXPLOIT_CHAINS.SLOPKIT_BLACKPOOL, fwNum));
+    toggleVisibility('exlpoExp',                        isChainSupported(EXPLOIT_CHAINS.EXLPO, fwNum));
 }

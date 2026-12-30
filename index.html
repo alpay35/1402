@@ -5,7 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
     <title>WebKitty</title>
-    <meta name="description" content="WebKitty, 4.50-5.07 ve 6.70 - 14.02 surumleri icin kullanici dostu, zengin ozellikli bir PS4 exploit hostudur." />
+    <meta name="description"
+        content="WebKitty, 4.50-5.07 ve 6.00 - 14.05 surumleri icin kullanici dostu, zengin ozellikli bir PS4 exploit hostudur." />
     <meta name="author" content="ArabPixel">
     <meta name="keywords"
         content="PS4, PlayStation 4, webkit exploit, jailbreak, psfree lapse, cssfontface, WebKitty, PSFree Enhanced, cssfontface, lapse, netctrl, slopkit, relapse">
@@ -15,7 +16,8 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="WebKitty">
     <meta property="og:description"
-        content="WebKitty, 4.50-5.07 ve 6.70 - 14.02 surumleri icin kullanici dostu, zengin ozellikli bir PS4 exploit hostudur.">
+    <meta property="og:description"
+        content="WebKitty, 4.50-5.07 ve 6.00 - 14.05 surumleri icin kullanici dostu, zengin ozellikli bir PS4 exploit hostudur.">
     <meta property="og:image" content="https://1402.web.app/includes/assets/icons/webkitty.svg">
     <meta property="og:url" content="https://1402.web.app/">
 
@@ -23,11 +25,32 @@
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="WebKitty">
     <meta name="twitter:description"
-        content="WebKitty, 4.50-5.07 ve 6.70 - 14.02 surumleri icin kullanici dostu, zengin ozellikli bir PS4 exploit hostudur.">
+    <meta name="twitter:description"
+        content="WebKitty, 4.50-5.07 ve 6.00 - 14.05 surumleri icin kullanici dostu, zengin ozellikli bir PS4 exploit hostudur.">
     <meta name="twitter:image" content="https://1402.web.app/includes/assets/icons/webkitty.svg">
     <link rel="icon" href="./includes/assets/icons/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" id="main-stylesheet" href="">
     <link rel="stylesheet" id="color-stylesheet" href="">
+    <style>
+        /* Internet connectivity indicator (independent of WebKitty themes) */
+        #internetStatus {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 auto;
+            color: #9ca3af !important;
+            line-height: 1;
+            transition: color 180ms ease;
+        }
+        #internetStatus svg {
+            width: 24px;
+            height: 24px;
+            display: block;
+            stroke: currentColor;
+        }
+        #internetStatus.is-online { color: #22c55e !important; }
+        #internetStatus.is-offline { color: #ef4444 !important; }
+    </style>
     <script>
         // Prevent "Theme Flash" by applying the href before the body renders
         var savedTheme = localStorage.getItem('theme') || "index";
@@ -87,10 +110,22 @@
                         </svg>
                     </button>
                 </div>
-                <button id="updateCache"
-                    class="p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white">
-                    Onbellegi Guncelle
-                </button>
+                <div class="flex items-center space-x-3 rtl:space-x-reverse">
+                    <span id="internetStatus" role="status" aria-label="Internet baglantisi kontrol ediliyor"
+                        title="Internet baglantisi kontrol ediliyor" aria-live="polite">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M2 12h20"></path>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                        </svg>
+                    </span>
+                    <button id="updateCache"
+                        class="p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white">
+                        Onbellegi Guncelle
+                    </button>
+                </div>
             </header>
 
             <!-- PS Button -->
@@ -114,8 +149,10 @@
                 Otomatik Jailbreak'i Durdur
             </button>
 
-            <!-- Compatibility message -->
-            <p id="PS4FW" class="text-white/70 text-lg mt-4 mb-6">-</p>
+            <div class="compatibilityMessage">
+                <p id="PS4FW" class="text-white/70 text-lg mt-4">-</p>
+                <p id="exploitChainLabel" class="text-white/70 text-lg mb-4">-</p>
+            </div>
             <a class="hidden secondHostBtn bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center"
                 href="http://webkitty.arabpixel.net/" style="text-decoration: none;">
                 <button
@@ -140,10 +177,10 @@
                         <span class="text-lg font-semibold text-white/90 select-none">PS4HEN</span>
                     </label>
                     <label id="nexHEN-label-initial"
-                        class="hidden flex items-center px-4 py-2 rounded-lg bg-gray-700/60 hover:bg-gray-700 transition-colors cursor-pointer shadow border-2 border-transparent focus-within:border-blue-500 w-full sm:w-auto">
+                        class="flex items-center px-4 py-2 rounded-lg bg-gray-700/60 hover:bg-gray-700 transition-colors cursor-pointer shadow border-2 border-transparent focus-within:border-blue-500 w-full sm:w-auto">
                         <input type="radio" name="hen" value="nexHEN" onchange="saveJbFlavor(this.name, this.value)"
                             class="accent-blue-500 w-5 h-5 ml-3 focus:ring-2 focus:ring-blue-400">
-                        <span class="text-lg font-semibold text-white/90 select-none">nexHEN<br>Deneysel</span>
+                        <span class="text-lg font-semibold text-white/90 select-none">nexHEN</span>
                     </label>
                 </div>
             </div>
@@ -161,7 +198,7 @@
         <section id="exploit-main-screen" class="flex w-full bg-gray-900 text-white transition-opacity duration-700">
             <div id="exploitContainer" class="grid md:grid-cols-2">
                 <!-- Exploit console panel -->
-                <div id="exploit-status-panel" class="gap-4 bg-gray-800 p-6 rounded-lg flex flex-col h-full w-full">
+                <div id="exploit-status-panel" class="bg-gray-800 p-6 rounded-lg flex flex-col h-full w-full">
                     <div class="flex justify-between w-auto" style="align-items: baseline;">
                         <h2 class="text-xl font-semibold mb-4" id="state">Exploit durumu</h2>
                         <button id="successRate" style="white-space: nowrap;"
@@ -176,7 +213,7 @@
                         <pre id='console'><center>--</center></pre>
                     </div>
                     <!-- HEN Selector -->
-                    <div id="henSelection" class="flex items-center justify-center gap-4">
+                    <div id="henSelection" class="flex items-center justify-center">
                         <label
                             class="flex items-center px-2 py-1 rounded bg-gray-700/60 hover:bg-gray-700 cursor-pointer shadow border-2 border-transparent focus-within:border-blue-500"
                             id="goldhen-label-exploit">
@@ -191,18 +228,25 @@
                             <span class="text-base font-semibold text-white/90 select-none">PS4HEN</span>
                         </label>
                         <label id="nexHEN-label-exploit"
-                            class="hidden flex items-center px-2 py-1 rounded bg-gray-700/60 hover:bg-gray-700 cursor-pointer shadow border-2 border-transparent focus-within:border-blue-500">
+                            class="flex items-center px-2 py-1 rounded bg-gray-700/60 hover:bg-gray-700 cursor-pointer shadow border-2 border-transparent focus-within:border-blue-500">
                             <input type="radio" name="hen2" value="nexHEN" class="accent-blue-500 w-4 h-4 ml-2"
                                 onchange="saveJbFlavor(this.name, this.value)">
                             <span class="text-base font-semibold text-white/90 select-none">nexHEN</span>
                         </label>
+                    </div>
+                    <div id="exploitActions">
                         <button id="exploitRun"
-                            class="flex items-center justify-center bg-blue-600 hover:bg-blue-700 p-2 rounded-full transition-colors">
+                            class="flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 px-4 py-3 rounded-lg transition-colors">
                             <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="currentColor"
-                                class="bi bi-play" viewBox="0 0 16 16">
+                                class="bi bi-play" viewBox="0 0 16 16" aria-hidden="true">
                                 <path
                                     d="M10.804 8 5 4.633v6.734L10.804 8zm.792-.696a.802.802 0 0 1 0 1.392l-6.363 3.692C4.713 12.69 4 12.345 4 11.692V4.308c0-.653.713-.998 1.233-.696l6.363 3.692z" />
                             </svg>
+                            <span id="exploitRunLabel">Click to start</span>
+                        </button>
+                        <button id="autoJbTempStop"
+                            class="hidden flex items-center justify-center bg-yellow-600 hover:bg-yellow-700 p-2 rounded transition-colors">
+                            Pause Auto-Jailbreak Retries
                         </button>
                     </div>
                 </div>
@@ -252,7 +296,7 @@
                             </header>
                         </div>
                         <div class="flex items-center flex-col gap-2">
-                            <input type="text" id="ps4IpInput"
+                            <input type="text" id="ps4IpInput" title="PS4's IP (can be generated if the URL isn't localhost or 127.0.0.1)"
                                 class="hidden bg-blue-600 hover:bg-blue-700 p-1 rounded font-semibold transition-colors text-white border-transparent text-center"
                                 placeholder="PS4 IP Adresi">
                             <select style="background: transparent;" id="ps4FwSelect"
@@ -320,6 +364,8 @@
                                 <option value="13.52">13.52</option>
                                 <option value="14.00">14.00</option>
                                 <option value="14.02">14.02</option>
+                                <option value="14.04">14.04</option>
+                                <option value="14.05">14.05</option>
                             </select>
                         </div>
                     </div>
@@ -427,6 +473,8 @@
                     <p id="fw12">12.xx</p>
                     <p id="fw13">13.xx</p>
                     <p id="fw140x">14.0x</p>
+                    <p id="fw1404">14.04</p>
+                    <p id="fw1405">14.05</p>
                 </div>
             </div>
             <small id="payloaderFirmwareSemiSupported">
@@ -477,12 +525,20 @@
                 <h3 class="text-lg font-semibold mb-2" id="ghVer">GoldHEN Surumleri</h3>
                 <div class="radio-group space-y-2">
                     <label class="flex items-center text-white/80">
-                        <input type="radio" name="goldhen" value="GHv2.4b18.14" onchange="setGoldHENVer(this.value);">
-                        <p>GoldHEN v2.4b18.14 - </p>
+                        <input type="radio" name="goldhen" value="GHv2.4b19.3" onchange="setGoldHENVer(this.value);">
+                        <p>GoldHEN v2.4b19.3 - </p>
                         <pre id="latestVer"> En son</pre>
                     </label>
                     <details>
                         <summary>Diger surumler</summary>
+                        <label class="flex items-center text-white/80">
+                            <input type="radio" name="goldhen" value="GHv2.4b19" onchange="setGoldHENVer(this.value);">
+                            <p>GoldHEN v2.4b19</p>
+                        </label>
+                        <label class="flex items-center text-white/80">
+                            <input type="radio" name="goldhen" value="GHv2.4b18.14" onchange="setGoldHENVer(this.value);">
+                            <p>GoldHEN v2.4b18.14</p>
+                        </label>
                         <label class="flex items-center text-white/80">
                             <input type="radio" name="goldhen" value="GHv2.4b18.13"
                                 onchange="setGoldHENVer(this.value);">
@@ -497,16 +553,6 @@
                             <input type="radio" name="goldhen" value="GHv2.4b18.10"
                                 onchange="setGoldHENVer(this.value);">
                             <p>GoldHEN v2.4b18.10</p>
-                        </label>
-                        <label class="flex items-center text-white/80">
-                            <input type="radio" name="goldhen" value="GHv2.4b18.9"
-                                onchange="setGoldHENVer(this.value);">
-                            <p>GoldHEN v2.4b18.9</p>
-                        </label>
-                        <label class="flex items-center text-white/80">
-                            <input type="radio" name="goldhen" value="GHv2.4b18.8"
-                                onchange="setGoldHENVer(this.value);">
-                            <p>GoldHEN v2.4b18.8</p>
                         </label>
                     </details>
                 </div>
@@ -558,6 +604,22 @@
                         <input type="radio" name="exploitChain" value="10" onchange="exploitChain(this.value, true);">
                         <p id="wobkotLapse">Wobkot lapse</p>
                     </label>
+                    <label class="flex items-center text-white/80" id="wobkotAfterglowExp">
+                        <input type="radio" name="exploitChain" value="11" onchange="exploitChain(this.value);">
+                        <p id="wobkotAfterglow">Wobkot Afterglow</p>
+                    </label>
+                    <label class="flex items-center text-white/80" id="cssFontFaceAfterglow6xxExp">
+                        <input type="radio" name="exploitChain" value="12" onchange="exploitChain(this.value);">
+                        <p id="cssFontFaceAfterglow6xx">CSSFontFace Afterglow 6.xx</p>
+                    </label>
+                    <label class="flex items-center text-white/80" id="slopkitBlackpoolExp">
+                        <input type="radio" name="exploitChain" value="13" onchange="exploitChain(this.value);">
+                        <p id="slopkitBlackpool">Slopkit Blackpool</p>
+                    </label>
+                    <label class="flex items-center text-white/80" id="exlpoExp">
+                        <input type="radio" name="exploitChain" value="14" onchange="exploitChain(this.value);">
+                        <p id="exlpo">Exlpo</p>
+                    </label>
                 </div>
             </div>
             <div id="advancedPayloads" class="mb-6">
@@ -568,10 +630,20 @@
                         <p id="showAdvancedPayloads">Gelismis payloadlari goster</p>
                     </label>
                 </div>
-                <label id="autoJbOption" class="flex items-center text-white/80">
-                    <input type="checkbox" id="autoJb" onclick="setAutoJb(this.checked)" checked>
-                    <p id="autoJbText">Otomatik Jailbreak</p>
-                </label>
+                <div class="flex">
+                    <label id="autoJbOption" class="flex items-center text-white/80">
+                        <input type="checkbox" id="autoJb" onclick="setAutoJb(this.checked)" checked>
+                        <p id="autoJbText">Otomatik Jailbreak</p>
+                    </label>
+                    
+                    <div id="autoJbTimer">
+                        <button class="bg-blue-600 hover:bg-blue-700 p-2 rounded font-semibold transition-colors"
+                            onclick="changeAutoJbTimer('+')" aria-label="Sureyi artir">+</button>
+                        <p id="autoJbTimerTextWrapper"><span id="autoJbTimerText">-</span><span>s</span></p>
+                        <button class="bg-blue-600 hover:bg-blue-700 p-2 rounded font-semibold transition-colors"
+                            onclick="changeAutoJbTimer('-')" aria-label="Sureyi azalt">-</button>
+                    </div>
+                </div>
                 <label id="autoJbContainer" class="flex items-center text-white/80">
                     <input type="checkbox" id="autoJbRetry" onclick="setAutoJbRetry(this.checked)" checked>
                     <p id="autoJbRetryText">Jailbreak Otomatik Tekrar</p>
@@ -641,6 +713,11 @@
                         <p>Turkce</p>
                     </label>
                     <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="it" class="ml-2"
+                            onchange="saveLanguage(this.value);">
+                        <p>Italiano</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
                         <input type="radio" name="language" value="de" class="ml-2"
                             onchange="saveLanguage(this.value);">
                         <p>Deutsch</p>
@@ -650,11 +727,46 @@
                             onchange="saveLanguage(this.value);">
                         <p>简体中文</p>
                     </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="pt-br" class="ml-2"
+                            onchange="saveLanguage(this.value);">
+                        <p>Português (Brasil)</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="az" class="ml-2"
+                            onchange="saveLanguage(this.value);">
+                        <p>Azərbaycan</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="vi-vn" class="ml-2"
+                            onchange="saveLanguage(this.value);">
+                        <p>Tiếng Việt</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="idn" class="ml-2"
+                            onchange="saveLanguage(this.value);">
+                        <p>Bahasa Indonesia</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="ja" class="ml-2"
+                            onchange="saveLanguage(this.value);">
+                        <p>日本語</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="pl" class="ml-2"
+                            onchange="saveLanguage(this.value);">
+                        <p>Polski</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="sk" class="ml-2"
+                            onchange="saveLanguage(this.value);">
+                        <p>Slovenčina</p>
+                    </label>
                 </div>
             </div>
             <div id="chooseTheme" class="mb-4 flex">
                 <h3 class="text-lg font-semibold mb-2" id="layout">Duzen</h3>
-                <div class="radio-group space-y-2 flex flex-wrap flex-row" id="layouts">
+                <div class="radio-group flex flex-col gap-1" id="layouts">
                     <label class="flex items-center text-white/80">
                         <input type="radio" name="theme" value="index" onchange="setLayout(this.value);">
                         <p id="defaultTheme">Varsayilan</p>
@@ -666,7 +778,7 @@
                 </div>
                 <!-- Color  -->
                 <h3 class="text-lg font-semibold mb-2" id="themeWord">Tema</h3>
-                <div class="radio-group space-y-2 flex flex-wrap" id="colors">
+                <div class="radio-group grid grid-cols-2 gap-x-4 gap-y-2" id="colors">
                     <label class="flex items-center text-white/80">
                         <input type="radio" name="colorTheme" value="default" onchange="setTheme(this.value);">
                         <p id="defaultColor">Varsayilan</p>
@@ -678,6 +790,22 @@
                     <label class="flex items-center text-white/80">
                         <input type="radio" name="colorTheme" value="catppuccino" onchange="setTheme(this.value);">
                         <p id="catppuccinoColor">Catppuccino</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="colorTheme" value="noir" onchange="setTheme(this.value);">
+                        <p id="noirColor">Noir</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="colorTheme" value="crimson" onchange="setTheme(this.value);">
+                        <p id="crimsonColor">Crimson</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="colorTheme" value="matrix" onchange="setTheme(this.value);">
+                        <p id="matrixColor">Matrix</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="colorTheme" value="white" onchange="setTheme(this.value);">
+                        <p id="whiteColor">White</p>
                     </label>
                 </div>
             </div>
@@ -803,6 +931,63 @@
     <script src="./includes/js/autoJbRetry.js"></script>
     <script src="./includes/js/events.js"></script>
     <script src="./includes/js/payloadsHandler.js"></script>
+    <script>
+        // Perform one lightweight internet reachability check per page load.
+        // This is independent of the offline cache and does not delay WebKitty startup.
+        (function () {
+            function checkInternetConnection() {
+                var indicator = document.getElementById('internetStatus');
+                if (!indicator) return;
+
+                var finished = false;
+                var pingImage = new Image();
+                var timeoutId = setTimeout(function () {
+                    setConnectionStatus(false);
+                }, 5000);
+
+                function setConnectionStatus(isOnline) {
+                    if (finished) return;
+                    finished = true;
+                    clearTimeout(timeoutId);
+                    pingImage.onload = null;
+                    pingImage.onerror = null;
+
+                    var statusClass = isOnline ? 'is-online' : 'is-offline';
+                    var statusColor = isOnline ? '#22c55e' : '#ef4444';
+                    var globe = indicator.querySelector('svg');
+
+                    indicator.classList.remove('is-online', 'is-offline');
+                    indicator.classList.add(statusClass);
+
+                    // Apply the status color directly to both the wrapper and SVG.
+                    // This avoids theme CSS or inherited styles overriding the icon.
+                    indicator.style.setProperty('color', statusColor, 'important');
+                    if (globe) {
+                        globe.style.setProperty('color', statusColor, 'important');
+                        globe.style.setProperty('stroke', statusColor, 'important');
+                        globe.setAttribute('stroke', statusColor);
+                    }
+
+                    indicator.setAttribute('aria-label', isOnline
+                        ? 'Internet connection available'
+                        : 'Google could not be reached');
+                    indicator.title = isOnline
+                        ? 'Internet connection available'
+                        : 'Google could not be reached';
+                }
+
+                pingImage.onload = function () { setConnectionStatus(true); };
+                pingImage.onerror = function () { setConnectionStatus(false); };
+                pingImage.src = 'https://www.google.com/favicon.ico?webkitty-connectivity=' + new Date().getTime();
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', checkInternetConnection);
+            } else {
+                checkInternetConnection();
+            }
+        })();
+    </script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             if (window.abortLoading) return;

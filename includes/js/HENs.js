@@ -1,13 +1,13 @@
 var GOLDHEN_VERSIONS = {
+    'GHv2.4b19.3':  'goldhen_v2.4b19.3.bin',
+    'GHv2.4b19':    'goldhen_v2.4b19.bin',
     'GHv2.4b18.14': 'goldhen_v2.4b18.14.bin',
     'GHv2.4b18.13': 'goldhen_v2.4b18.13.bin',
     'GHv2.4b18.12': 'goldhen_v2.4b18.12.bin',
     'GHv2.4b18.10': 'goldhen_v2.4b18.10.bin',
-    'GHv2.4b18.9':  'goldhen_v2.4b18.9.bin',
-    'GHv2.4b18.8':  'goldhen_v2.4b18.8.bin',
 };
 
-var GOLDHEN_DEFAULT = 'GHv2.4b18.14'; // Latest
+var GOLDHEN_DEFAULT = 'GHv2.4b19.3'; // Latest
 var HEN_BASE_PATH   = './includes/payloads/HEN/';
 var DEFAULT_HEN     = "GoldHEN";
 
@@ -27,7 +27,7 @@ function PS4HEN() {
 }
 
 function nexHEN() {
-    storage.session.set('payload_path', HEN_BASE_PATH + 'nexHEN-ps4.elf');
+    storage.session.set('payload_path', HEN_BASE_PATH + 'nexHEN-ps4.bin');
 }
 
 function chooseHEN() {
@@ -67,13 +67,18 @@ function loadGoldHENVer() {
 function isGoldHENVersionAllowed(version) {
     var fw = getPs4FwVersion();
 
-    if (fw >= 14.02) {
-        return version === GOLDHEN_DEFAULT || version === 'GHv2.4b18.13';
+    if (fw >= 14.05) {
+        return version === GOLDHEN_DEFAULT || version === 'GHv2.4b18.13' || version === 'GHv2.4b18.14' || version === 'GHv2.4b19';
     }
 
     // Firmware > 13.00: Only default and v18.12 are allowed
     if (fw > 13.00) {
-        return version === GOLDHEN_DEFAULT || version === 'GHv2.4b18.12' || version === 'GHv2.4b18.13';
+        return version === GOLDHEN_DEFAULT || version === 'GHv2.4b18.12' || version === 'GHv2.4b18.13' || version === 'GHv2.4b18.14' || version === 'GHv2.4b19';
+    }
+
+    // 6.xx support (not 6.72) starts at goldhen_v2.4b19.bin
+    if (fw >= 6.00 && fw <= 6.70){
+        return version === GOLDHEN_DEFAULT || version === 'GHv2.4b19';
     }
 
     // Default fallback for supported lower firmwares
@@ -103,11 +108,11 @@ function loadJbFlavor() {
 function updateHenFlavorVisibility(fwVersion) {
     var fwNum = parseFloat(fwVersion);
     if (isNaN(fwNum)) return;
-    var hideGoldHEN = (fwNum > 14.02 || fwNum < 5.05) ? true : false;
+    var hideGoldHEN = (fwNum > 14.05 || fwNum < 5.05) ? true : false;
     
-    var hidenexHEN = !devMode;
+    var hidenexHEN = (fwNum > 14.05 || fwNum < 4.74) ? true : false;
 
-    var hidePS4HEN = (fwNum > commonMax && fwNum != 4.55 && fwNum != 4.74) ? true : false;
+    var hidePS4HEN = (fwNum > 14.05 && fwNum != 4.55 && fwNum != 4.74) ? true : false;
 
     var goldHenInputInitial = document.getElementById('goldhen-label-initial');
     var goldHenInputExploit = document.getElementById('goldhen-label-exploit');

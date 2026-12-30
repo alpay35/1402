@@ -1,6 +1,6 @@
 CACHE MANIFEST
-# v3.4
-# Generated on 2026-11-23:17:51
+# v5
+# Generated on 2026-12-28
 
 CACHE:
 ../../../
@@ -15,6 +15,10 @@ CACHE:
 ../../../includes/css/colors/default.css
 ../../../includes/css/colors/vibrant.css
 ../../../includes/css/colors/catppuccino.css
+../../../includes/css/colors/noir.css
+../../../includes/css/colors/crimson.css
+../../../includes/css/colors/matrix.css
+../../../includes/css/colors/white.css
 ../../../includes/css/layouts/compact.css
 ../../../includes/css/layouts/index.css
 ../../../includes/js/HENs.js
@@ -40,7 +44,14 @@ CACHE:
 ../../../includes/js/languages/zh-cn.js
 ../../../includes/js/languages/ar.js
 ../../../includes/js/languages/en.js
+../../../includes/js/languages/it.js
 ../../../includes/js/languages/de.js
+../../../includes/js/languages/pt-br.js
+../../../includes/js/languages/vi-vn.js
+../../../includes/js/languages/idn.js
+../../../includes/js/languages/ja.js
+../../../includes/js/languages/pl.js
+../../../includes/js/languages/sk.js
 ../../../includes/js/deliverPayload.js
 ../../../includes/payloads/Bins/WebRTE.bin
 ../../../includes/payloads/Bins/elfldr.bin
@@ -49,22 +60,15 @@ CACHE:
 ../../../includes/payloads/Bins/ps4-app-dumper.bin
 ../../../includes/payloads/Bins/ps4-app2usb.bin
 ../../../includes/payloads/Bins/ps4-backup.bin
-../../../includes/payloads/Bins/ps4-disable-aslr.bin
 ../../../includes/payloads/Bins/ps4-disable-updates.bin
 ../../../includes/payloads/Bins/ps4-enable-updates.bin
-../../../includes/payloads/Bins/ps4-exit-idu.bin
 ../../../includes/payloads/Bins/ps4-ftp.bin
 ../../../includes/payloads/Bins/ps4-history-blocker.bin
-../../../includes/payloads/Bins/ps4-kernel-dumper.bin
-../../../includes/payloads/Bins/ps4-module-dumper.bin
 ../../../includes/payloads/Bins/ps4-permanent-uart.bin
-../../../includes/payloads/Bins/ps4-pup-decrypt.bin
 ../../../includes/payloads/Bins/ps4-restore.bin
 ../../../includes/payloads/Bins/db-rebuilder-v0.2.bin
-../../../includes/payloads/Bins/ps4-rif-renamer.bin
 ../../../includes/payloads/Bins/ps4-websrv.bin
 ../../../includes/payloads/Bins/ps4-southbridge-detector.bin
-../../../includes/payloads/Bins/ps4debug-ng_v1.3.4.bin
 ../../../includes/payloads/Bins/fan-thresholds/ps4-fan-threshold60.bin
 ../../../includes/payloads/Bins/fan-thresholds/ps4-fan-threshold70.bin
 ../../../includes/payloads/Bins/fan-thresholds/ps4-fan-threshold80.bin
@@ -72,16 +76,12 @@ CACHE:
 ../../../includes/payloads/HEN/goldhen_v2.4b18.14.bin
 ../../../includes/payloads/HEN/goldhen_v2.4b18.13.bin
 ../../../includes/payloads/HEN/goldhen_v2.4b18.12.bin
+../../../includes/payloads/HEN/goldhen_v2.4b19.bin
+../../../includes/payloads/HEN/goldhen_v2.4b19.3.bin
 ../../../includes/payloads/HEN/PS4HEN.bin
+../../../includes/payloads/HEN/nexHEN-ps4.bin
 ../../../includes/payloads/Linux/linux-1024mb.elf
-../../../includes/payloads/Linux/linux-128mb.elf
-../../../includes/payloads/Linux/linux-2048mb.elf
-../../../includes/payloads/Linux/linux-256mb.elf
-../../../includes/payloads/Linux/linux-3072mb.elf
-../../../includes/payloads/Linux/linux-32mb.elf
-../../../includes/payloads/Linux/linux-4096mb.elf
 ../../../includes/payloads/Linux/linux-512mb.elf
-../../../includes/payloads/Linux/linux-64mb.elf
 ../../../src/relapse/core.js
 ../../../src/relapse/core.js?v=10
 ../../../src/relapse/int64.js
@@ -90,6 +90,14 @@ CACHE:
 ../../../src/relapse/rpc_worker.js
 ../../../src/relapse/jb.js
 ../../../src/relapse/jb.js?v=10
+../../../src/wobkot/ps4/impl.js
+../../../src/wobkot/ps4/afterglow.js
+../../../src/wobkot/kernel.js
+../../../src/wobkot/main.js
+../../../src/wobkot/misc.js
+../../../src/wobkot/thread.js
+../../../src/wobkot/userland.js
+../../../src/wobkot/worker.js
 ../../../src/kpatches/1302.bin
 ../../../src/kpatches/1350.bin
 ../../../src/kpatches/1352.bin

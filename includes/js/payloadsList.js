@@ -15,8 +15,8 @@ var payloadsList = [
     legacySrc: legacyPayloadsPath + "ps4-ftp-legacy.bin"
   },
   {
-    id: "BinLoader",
-    name: "Bin Loader",
+    id: "ExploitBinLoader",
+    name: "Exploit Bin Loader",
     author: "Exploit",
     description: "Bin payloadlarini gondermek icin 9020 portunda BinLoader sunucusunu baslatir.",
     specificFW: "4.50 - 5.07, 7.00 - 9.60",
@@ -27,7 +27,7 @@ var payloadsList = [
   {
     id: "ElfLoader",
     name: "Elf Loader",
-    author: "John Tornblom",
+    author: "John T&#246;rnblom, ItsJokerZz",
     description: "ELF payloadlarini almak icin 9021 portunda Elf Loader sunucusunu baslatir.",
     specificFW: "4.71 - latest",
     category: "tools",
@@ -42,6 +42,16 @@ var payloadsList = [
     category: "tools",
     src: payloadsPath + "ps4-disable-updates.bin",
     legacySrc: legacyPayloadsPath + "ps4-disable-updates-legacy.bin"
+  },
+  {
+    id: "EnableUpdates",
+    name: "Enable Updates",
+    author: "Scene Collective",
+    description: "Enables automatic system software updates.",
+    specificFW: "4.73 - latest",
+    category: "tools",
+    src: payloadsPath + "ps4-enable-updates.bin",
+    requiresInternet: true
   },
   {
     id: "DBRebuilder",
@@ -95,7 +105,7 @@ var payloadsList = [
     name: "NP Fake Signin",
     author: "earthonion",
     description: "PS4 uzerinde PSN durumunu 'oturum acildi' olarak ayarlar, sahte aktivasyon sonrasinda kullanilir.",
-    specificFW: "4.71 - latest",
+    specificFW: "4.71 - 14.00",
     category: "tools",
     src: payloadsPath + "np-fake-signin-ps4.elf",
     needsPayloadLoader: true
@@ -125,7 +135,8 @@ var payloadsList = [
     description: "IDU (magaza) modundan cikar ve konsolu yeniden baslatir.",
     specificFW: "4.73 - latest",
     category: "tools",
-    src: payloadsPath + "ps4-exit-idu.bin"
+    src: payloadsPath + "ps4-exit-idu.bin",
+    requiresInternet: true
   },
   {
     id: "WebRTE",
@@ -155,11 +166,21 @@ var payloadsList = [
     src: payloadsPath + "ps4-app2usb.bin"
   },
   {
+    id: "Linux512mb",
+    name: "Linux Loader 512MB (recommended)",
+    author: "ps4boot<br>ArabPixel, rmux",
+    description: "Linux Loader for all consoles. Recommended - it works stable on latest kernels with Dynamic VRAM (GTT) <br>Allocates 512MB VRAM.",
+    specificFW: "5.05, 6.00 - 14.05",
+    category: "linux",
+    src: linuxPath + "linux-512mb.elf",
+    needsPayloadLoader: true
+  },
+  {
     id: "Linux1024mb",
     name: "Linux Yukleyici 1GB",
     author: "ps4boot<br>ArabPixel, rmux",
     description: "Tum konsollar icin Linux Yukleyici. 1GB VRAM.",
-    specificFW: "5.05, 6.72 - latest",
+    specificFW: "5.05, 6.00 - 14.05",
     category: "linux",
     src: linuxPath + "linux-1024mb.elf",
     needsPayloadLoader: true
@@ -169,78 +190,86 @@ var payloadsList = [
     name: "Linux Yukleyici 2GB",
     author: "ps4boot<br>ArabPixel, rmux",
     description: "Tum konsollar icin Linux Yukleyici. 2GB VRAM.",
-    specificFW: "5.05, 6.72 - latest",
+    specificFW: "5.05, 6.00 - 14.05",
     category: "linux",
     src: linuxPath + "linux-2048mb.elf",
-    needsPayloadLoader: true
+    needsPayloadLoader: true,
+    requiresInternet: true
+  },
+  {
+    id: "Linux2560mb",
+    name: "Linux Loader 2.5GB",
+    author: "ps4boot<br>ArabPixel, rmux",
+    description: "Linux Loader for all consoles. Allocates 2.5GB VRAM.",
+    specificFW: "5.05, 6.00 - 14.05",
+    category: "linux",
+    src: linuxPath + "linux-2560mb.elf",
+    needsPayloadLoader: true,
+    requiresInternet: true
   },
   {
     id: "Linux3072mb",
     name: "Linux Yukleyici 3GB",
     author: "ps4boot<br>ArabPixel, rmux",
     description: "Tum konsollar icin Linux Yukleyici. 3GB VRAM.",
-    specificFW: "5.05, 6.72 - latest",
+    specificFW: "5.05, 6.00 - 14.05",
     category: "linux",
     src: linuxPath + "linux-3072mb.elf",
-    needsPayloadLoader: true
+    needsPayloadLoader: true,
+    requiresInternet: true
   },
   {
     id: "Linux4096mb",
     name: "Linux Yukleyici 4GB",
     author: "ps4boot<br>ArabPixel, rmux",
     description: "Tum konsollar icin Linux Yukleyici. 4GB VRAM.",
-    specificFW: "5.05, 6.72 - latest",
+    specificFW: "5.05, 6.00 - 14.05",
     category: "linux",
     src: linuxPath + "linux-4096mb.elf",
-    needsPayloadLoader: true
-  },
-  {
-    id: "Linux128mb",
-    name: "Linux Yukleyici 128MB",
-    author: "ps4boot<br>ArabPixel, rmux",
-    description: "Tum konsollar icin Linux Yukleyici. 128MB VRAM.",
-    specificFW: "5.05, 6.72 - latest",
-    category: "linux",
-    src: linuxPath + "linux-128mb.elf",
-    needsPayloadLoader: true
+    needsPayloadLoader: true,
+    requiresInternet: true
   },
   {
     id: "Linux256mb",
     name: "Linux Yukleyici 256MB",
     author: "ps4boot<br>ArabPixel, rmux",
     description: "Tum konsollar icin Linux Yukleyici. 256MB VRAM.",
-    specificFW: "5.05, 6.72 - latest",
+    specificFW: "5.05, 6.00 - 14.05",
     category: "linux",
     src: linuxPath + "linux-256mb.elf",
-    needsPayloadLoader: true
+    needsPayloadLoader: true,
+    requiresInternet: true
   },
   {
-    id: "Linux512mb",
-    name: "Linux Yukleyici 512MB",
+    id: "Linux128mb",
+    name: "Linux Yukleyici 128MB",
     author: "ps4boot<br>ArabPixel, rmux",
-    description: "Tum konsollar icin Linux Yukleyici. 512MB VRAM.",
-    specificFW: "5.05, 6.72 - latest",
+    description: "Tum konsollar icin Linux Yukleyici. 128MB VRAM.",
+    specificFW: "5.05, 6.00 - 14.05",
     category: "linux",
-    src: linuxPath + "linux-512mb.elf",
-    needsPayloadLoader: true
+    src: linuxPath + "linux-128mb.elf",
+    needsPayloadLoader: true,
+    requiresInternet: true
   },
   {
     id: "PS4DebugNG",
     name: "PS4Debug-NG",
     author: "golden, Pharaoh2k",
     description: "PlayStation 4 icin yeni nesil ps4debug surumu.",
-    specificFW: "5.05 - latest",
+    specificFW: "5.05 - 14.05",
     category: "advanced",
-    src: payloadsPath + "ps4debug-ng_v1.3.4.bin"
+    src: payloadsPath + "ps4debug-ng_v1.3.5.bin",
+    requiresInternet: true
   },
   {
     id: "PUPDecrypt",
     name: "PUP Cozucu",
     author: "andy-man",
-    description: "PS4 uzerinde bir sistem guncelleme dosyasinin (PUP) icerigini cozmeye yarayan payload.",
+    description: "PS4 uzerinde bir sistem guncelleme dosyasinin (PUP) icerigini USB'ye cozmeye yarayan payload.",
     specificFW: "4.73 - latest",
     category: "advanced",
-    src: payloadsPath + "ps4-pup-decrypt.bin"
+    src: payloadsPath + "ps4-pup-decrypt.bin",
+    requiresInternet: true
   },
   {
     id: "ModuleDumper",
@@ -249,7 +278,8 @@ var payloadsList = [
     description: "Sifresi cozulmus modulleri /system, /system_ex, /update ve dosya sistemi kokunden bir USB cihaza aktarir.",
     specificFW: "4.73 - latest",
     category: "advanced",
-    src: payloadsPath + "ps4-module-dumper.bin"
+    src: payloadsPath + "ps4-module-dumper.bin",
+    requiresInternet: true
   },
   {
     id: "KernelDumper",
@@ -258,7 +288,8 @@ var payloadsList = [
     description: "PS4 kernelinin dokumunu alir.",
     specificFW: "4.73 - latest",
     category: "advanced",
-    src: payloadsPath + "ps4-kernel-dumper.bin"
+    src: payloadsPath + "ps4-kernel-dumper.bin",
+    requiresInternet: true
   },
   {
     id: "DisableASLR",
@@ -267,7 +298,8 @@ var payloadsList = [
     description: "Bellek ile calismayi kolaylastirmak/tekrarlanabilir kilmak icin ASLR (Adres Alani Duzeni Rastgelelestirme) ozelligini kapatir.",
     specificFW: "4.73 - latest",
     category: "advanced",
-    src: payloadsPath + "ps4-disable-aslr.bin"
+    src: payloadsPath + "ps4-disable-aslr.bin",
+    requiresInternet: true
   },
   {
     id: "PermanentUART",
@@ -285,56 +317,73 @@ var payloadsList = [
     description: "Daha iyi HEN uyumlulugu icin 'fake' RIF dosyalarini 'free' RIF olarak yeniden adlandirir. PKG'leriniz sadece Mira+HEN ile calisiyorsa kullanin.",
     specificFW: "4.73 - latest",
     category: "advanced",
-    src: payloadsPath + "ps4-rif-renamer.bin"
+    src: payloadsPath + "ps4-rif-renamer.bin",
+    requiresInternet: true
   },
   {
     id: "PSVue",
     name: "PlayStation Vue v1.24",
     author: "Sorny",
-    description: "PlayStation Vue exploit kurulumu icindir. <br>Bu payloadi kullanmak icin internet baglantisi gerekir.<br><strong>Bu islem download0 veya kayit dosyasini KURMAZ ve ayarlamaz!</strong>",
+    description: "PlayStation Vue exploit kurulumu icindir.<br><strong>Vue-After-Free kurmak icin vaf-install payloadini kullanin.</strong>",
     specificFW: "4.73 - latest",
     category: "homebrew",
     src: homebrewPath + "PlayStationVue-base-installer.bin",
-    needsPayloadLoader: true
+    needsPayloadLoader: true,
+    requiresInternet: true
+  },
+  {
+    id: "vaf-install-bin",
+    name: "Vue-After-Slop (vaf-install)",
+    author: "TheVorkMan",
+    description: "Installs PlayStation Vue exploit. Uses Vue-After-Free fork.",
+    specificFW: "7.00 - 13.04",
+    category: "homebrew",
+    src: homebrewPath + "vaf-install-slop.bin",
+    needsPayloadLoader: true,
+    requiresInternet: true
   },
   {
     id: "OnlineStoreInstall",
     name: "Homebrew Magazasi",
     author: "LightningMods",
-    description: "PS4 Homebrew Store icin cevrimici kurucu.<br>Bu payloadi kullanmak icin internet baglantisi gerekir.",
+    description: "PS4 Homebrew Store icin cevrimici kurucu.",
     specificFW: "4.73 - latest",
     category: "homebrew",
     src: homebrewPath + "online-store-installer.bin",
-    needsPayloadLoader: true
+    needsPayloadLoader: true,
+    requiresInternet: true
   },
   {
     id: "ApolloSaveTool",
     name: "Apollo Save Tool",
     author: "Bucanero",
-    description: "Apollo Save Tool, PlayStation 4 uzerindeki oyun kayit dosyalarini yonetmeye yarayan bir uygulamadir.<br>Bu payloadi kullanmak icin internet baglantisi gerekir.",
+    description: "Apollo Save Tool, PlayStation 4 uzerindeki oyun kayit dosyalarini yonetmeye yarayan bir uygulamadir.",
     specificFW: "4.73 - latest",
     category: "homebrew",
     src: homebrewPath + "ApolloSaveToolv232.bin",
-    needsPayloadLoader: true
+    needsPayloadLoader: true,
+    requiresInternet: true
   },
   {
     id: "Itemzflow",
     name: "Itemzflow Kurucu",
     author: "LightningMods",
-    description: "Itemzflow, ucretsiz ve acik kaynakli bir PS4 ana menu alternatifidir ve Sony'nin ShellUI sinirlarinin otesine gecer.<br>Bu payloadi kullanmak icin internet baglantisi gerekir.",
+    description: "Itemzflow, ucretsiz ve acik kaynakli bir PS4 ana menu alternatifidir ve Sony'nin ShellUI sinirlarinin otesine gecer.",
     specificFW: "4.73 - latest",
     category: "homebrew",
-    src: homebrewPath + "PS4-Itemzflow-v108.bin",
-    needsPayloadLoader: true
+    src: homebrewPath + "PS4-Itemzflow-v109.bin",
+    needsPayloadLoader: true,
+    requiresInternet: true
   },
   {
     id: "PS4Xplorer2.10",
     name: "Dosya Yoneticisi (Xplorer 2.0)",
     author: "Lapy",
-    description: "PlayStation 4 konsolu icin bir Dosya Yoneticisi.<br>Bu payloadi kullanmak icin internet baglantisi gerekir.",
+    description: "PlayStation 4 konsolu icin bir Dosya Yoneticisi.",
     specificFW: "4.73 - latest",
     category: "homebrew",
     src: homebrewPath + "PS4-Xplorer-210.bin",
-    needsPayloadLoader: true
+    needsPayloadLoader: true,
+    requiresInternet: true
   }
 ];

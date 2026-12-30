@@ -65,7 +65,7 @@ function log(message, color, consoleEl) {
 }
 
 function getReloadAfterJbValue() {
-    return storage.getBoolean('reloadAfterJb', true);
+    return storage.getBoolean('reloadAfterJb', reloadAfterJb);
 }
 
 /**
@@ -153,7 +153,12 @@ function rememberUserChoices() {
  */
 function toggleVisibility(id, show) {
     var el = document.getElementById(id);
-    if (!el) return;
+    if (devMode) console.info('[Debug] toggleVisibility: ' + id + ' -> ' + show, "grey");
+
+    if (!el) {
+        if (devMode) console.warn('[Debug] toggleVisibility: Element not found: ' + id, "grey");
+        return;
+    }
 
     if (show === undefined) {
         el.classList.toggle('hidden');

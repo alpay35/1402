@@ -90,8 +90,11 @@ const SENT_HOME = (function () {
      or stepping back lands straight on it again. */
   setTimeout(function () {
     try {
+      updateJbStats(0, 0, 1);
       sessionStorage.setItem('jailbreakNow', true);
-      location.replace("index.html");
+      var isDevMode = getQueryParam('test') === '1' ? true : false;
+      if (isDevMode) location.replace('./?test=1');
+      else location.replace("./");
     } catch (e) {}
   }, 500);
   return true;

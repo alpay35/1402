@@ -3,7 +3,9 @@ var lastScrollY = 0;
 var lastSection = "initial";           // For custom snap scroll on the PS4
 var projectName = "WebKitty";
 var hideUnsupportedPayloads = false;
-var commonMax = 14.02;                 // max supported paylaods
+var defaultAutoJbTimer = 5;
+var reloadAfterJb = true;
+var commonMax = 14.05;                 // max supported paylaods
 
 var user = {
   currentLanguage: storage.getString('language', 'tr'),
@@ -33,6 +35,7 @@ var ui = {
   psLogoContainer: document.getElementById('ps-logo-container'),
   clickToStartText: document.getElementById('click-to-start-text'),
   ps4FwStatus: document.getElementById('PS4FW'),
+  exploitChainLabel: document.getElementById('exploitChainLabel'),
   stopAutoJbBtn: document.getElementById('stopAutoJb'),
   updateCacheBtn: document.getElementById("updateCache"),
 

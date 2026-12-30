@@ -166,8 +166,13 @@ async function badHoistJailbreak() {
 
 async function cssFontFaceJailbreak() {
   log("ufm42'nin CSSFontFace exploit zinciri uygulamasi yukleniyor..");
-  await getScript('src/cssfontface/main.js', false, devMode);
-  doCssFontFaceJailbreak();
+  let userFirmware = getPs4FwVersion();
+  if (userFirmware <= 6.72 && userFirmware >= 6.00) {
+    await getScript('src/cssfontface-afterglow-6xx/main.js', false, devMode);
+  } else {
+    await getScript('src/cssfontface/main.js', false, devMode);
+    doCssFontFaceJailbreak();
+  }
 }
 
 async function slopKit() {
@@ -215,6 +220,27 @@ async function wobkot() {
   log("ufm42'nin wobkot exploit zinciri uygulamasi yukleniyor..");
   try {
     await getScript("src/wobkot/main.js", false, devMode);
+  } catch (error) {
+    log(error, "red");
+  }
+}
+
+async function slopkitBackpool() {
+  log("Loading slopkit Backpool exploit chain");
+  try {
+    await getScript("src/slopkit-blackpool/main.js", false, devMode);
+    await getScript("src/slopkit-blackpool/js/jb.js", true, devMode);
+  } catch (error) {
+    log(error, "red");
+  }
+}
+
+
+async function exlpo() {
+  log("Loading 14.05 exploit chain");
+  try {
+    await getScript("src/exlpo/main.js", false, devMode);
+     run();
   } catch (error) {
     log(error, "red");
   }
@@ -294,9 +320,13 @@ EXPLOIT_HANDLERS[EXPLOIT_CHAINS.PSFREE_BUNDLE] = psfreeLapse;
 EXPLOIT_HANDLERS[EXPLOIT_CHAINS.BADHOIST] = badHoistJailbreak;
 EXPLOIT_HANDLERS[EXPLOIT_CHAINS.CSSFONTFACE_NETCTRL] = cssFontFaceJailbreak;
 EXPLOIT_HANDLERS[EXPLOIT_CHAINS.CSSFONTFACE_LAPSE] = cssFontFaceJailbreak;
+EXPLOIT_HANDLERS[EXPLOIT_CHAINS.CSSFONTFACE_AFTERGLOW_6XX] = cssFontFaceJailbreak;
 EXPLOIT_HANDLERS[EXPLOIT_CHAINS.SLOPKIT_LAPSE] = slopKit;
 EXPLOIT_HANDLERS[EXPLOIT_CHAINS.SLOPKIT_NETCTRL] = slopKit;
 EXPLOIT_HANDLERS[EXPLOIT_CHAINS.RELAPSE] = relapseJailbreak;
 EXPLOIT_HANDLERS[EXPLOIT_CHAINS.SLOPKIT_AFTERGLOW] = slopkitAfterglow;
 EXPLOIT_HANDLERS[EXPLOIT_CHAINS.BPF_DOUBLE_FREE] = bpfDoubleFree;
 EXPLOIT_HANDLERS[EXPLOIT_CHAINS.WOBKOT_LAPSE] = wobkot;
+EXPLOIT_HANDLERS[EXPLOIT_CHAINS.WOBKOT_AFTERGLOW] = wobkot;
+EXPLOIT_HANDLERS[EXPLOIT_CHAINS.SLOPKIT_BLACKPOOL] = slopkitBackpool;
+EXPLOIT_HANDLERS[EXPLOIT_CHAINS.EXLPO] = exlpo;
