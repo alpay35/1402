@@ -1,6 +1,6 @@
 {
   "hosting": {
-    "site": "1402",
+    "site": "ps4atr",
     "public": ".",
     "ignore": [
       "firebase.json",
